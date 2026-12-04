@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Zen VirusTotal & Recon",
+  "version": "1.1.0",
+  "description": "Scans URLs, domains, IPs, and local files (SHA-256) via VirusTotal v3, plus keyless Shodan InternetDB, HTTP Security Headers, DNS, and crt.sh Recon.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "virustotal-scanner@zen.local",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "tabs",
+    "webRequest",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js", "recon_bg.js"]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Zen VirusTotal & Recon",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    }
+  },
+  "commands": {
+    "scan-current-url": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Scan the current page URL with VirusTotal"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

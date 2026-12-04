@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zen CleanLink</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="title-group">
+      <span class="title">🔗 Zen CleanLink</span>
+      <span id="total-pill" class="counter-pill" title="Total tracking parameters stripped">0 trackers</span>
+    </div>
+    <button id="toggle-enabled-btn" class="toggle-btn active" title="Toggle automatic tracking parameter stripping">
+      Auto: On
+    </button>
+  </header>
+
+  <section class="quick-bar">
+    <button id="copy-tab-btn" class="btn primary full-btn" title="Copy clean URL of the active tab to clipboard (Alt+Shift+C)">
+      📋 Copy Clean Tab URL
+    </button>
+    <button id="whitelist-btn" class="btn" title="Disable / enable automatic cleaning on this site">
+      🛡️ Disable on this site
+    </button>
+  </section>
+
+  <section class="input-bar">
+    <input
+      id="url-input"
+      type="text"
+      placeholder="Paste short (bit.ly, t.co) or tracked URL..."
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button id="resolve-btn" class="btn accent">Resolve &amp; Clean</button>
+  </section>
+
+  <main class="content-area">
+    <section id="inspect-card" class="card hidden">
+      <div class="card-header">
+        <span class="card-title">🔍 Resolved Link Analysis</span>
+        <span id="inspect-badge" class="mini-badge">Cleaned</span>
+      </div>
+      <div class="url-label">Original URL</div>
+      <div id="inspect-orig" class="url-mono orig"></div>
+
+      <div id="inspect-hops-wrap" class="hidden">
+        <div class="url-label">Redirect Chain</div>
+        <div id="inspect-hops" class="hops-list"></div>
+      </div>
+
+      <div class="url-label">Final Clean URL</div>
+      <div id="inspect-clean" class="url-mono clean"></div>
+
+      <div id="inspect-params-wrap" class="hidden">
+        <div class="url-label">Stripped Tracking Parameters</div>
+        <div id="inspect-params" class="chips-wrap"></div>
+      </div>
+
+      <div class="card-actions">
+        <button id="inspect-copy-btn" class="btn primary small">📋 Copy Clean Link</button>
+        <button id="inspect-vt-btn" class="btn small">🛡️ VirusTotal</button>
+        <button id="inspect-open-btn" class="btn small">↗ Open</button>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="card-header">
+        <span class="card-title">🕓 Recently Cleaned / Resolved Links</span>
+        <button id="clear-history-btn" class="link-btn" title="Clear history">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-msg">No cleaned or resolved links yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-hint">
+    <span>💡 Tip: Hold <b>Alt + Hover</b> over any link on a page to preview it.</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

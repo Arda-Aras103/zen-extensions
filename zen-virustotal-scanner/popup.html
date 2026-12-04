@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zen VirusTotal &amp; Recon</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="title-group">
+      <span class="title">🛡️ VT &amp; Recon</span>
+      <span id="api-status-badge" class="status-badge warn" title="API Key Status">No API</span>
+    </div>
+    <div class="icon-actions">
+      <button id="toggle-api-btn" class="icon-btn" title="VirusTotal API Key Settings">🔑 API</button>
+      <button id="clear-history-btn" class="icon-btn" title="Clear Scan History">✕</button>
+    </div>
+  </header>
+
+  <nav class="mode-tabs">
+    <button class="mode-btn active" data-mode="vt">🛡️ VirusTotal</button>
+    <button class="mode-btn" data-mode="recon">📡 Recon (Keyless)</button>
+  </nav>
+
+  <!-- MODE 1: VIRUSTOTAL -->
+  <div id="mode-vt" class="mode-pane">
+    <section id="api-panel" class="api-panel hidden">
+      <div class="api-panel-header">
+        <span>VirusTotal API v3 Key (Free)</span>
+        <a href="https://www.virustotal.com/gui/my-apikey" id="get-api-link" class="api-link">Get Key ↗</a>
+      </div>
+      <div class="api-input-row">
+        <input type="password" id="api-key-input" placeholder="Paste your 64-character API key..." autocomplete="off" />
+        <button id="save-api-btn" class="btn primary">Save</button>
+      </div>
+      <p class="api-hint">Your key is stored locally in your browser only (<code>storage.local</code>).</p>
+    </section>
+
+    <section class="actions-row">
+      <button id="scan-tab-btn" class="btn primary" title="Scan the active tab's full URL (Alt+Shift+V)">
+        🌐 Scan Tab
+      </button>
+      <button id="scan-domain-btn" class="btn" title="Scan the active tab's domain">
+        🏷️ Scan Domain
+      </button>
+      <button id="open-vt-web-btn" class="btn" title="Open the active tab directly in VirusTotal Web">
+        ↗ VT Web
+      </button>
+    </section>
+
+    <section class="query-section">
+      <form id="query-form" class="query-row">
+        <input
+          type="text"
+          id="query-input"
+          placeholder="URL, Domain, IP, or Hash (SHA256/MD5)..."
+          autocomplete="off"
+        />
+        <button type="submit" id="query-submit-btn" class="btn primary">Scan</button>
+      </form>
+
+      <label for="file-input" id="file-dropzone" class="file-dropzone" title="Computes SHA-256 locally without uploading the file and queries VirusTotal">
+        <span id="file-drop-label">📁 Select / Drop File (Local SHA-256 Check)</span>
+        <input type="file" id="file-input" hidden />
+      </label>
+    </section>
+
+    <main class="content-area">
+      <section id="active-result" class="result-box hidden"></section>
+
+      <section class="history-section">
+        <div class="section-header">
+          <span>Recent Scans</span>
+          <span id="history-count" class="count-pill">0</span>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODE 2: RECON (SHODAN / HEADERS / DNS / CRT.SH) -->
+  <div id="mode-recon" class="mode-pane hidden">
+    <section class="recon-toolbar">
+      <span id="recon-grade-badge" class="status-badge">Ready</span>
+      <div class="icon-actions">
+        <button id="recon-copy-json-btn" class="icon-btn" title="Copy Full Recon Report as JSON">📋 JSON</button>
+        <button id="recon-scan-tab-btn" class="icon-btn" title="Analyze Active Tab">⚡ Active Tab</button>
+      </div>
+    </section>
+
+    <section class="recon-query-bar">
+      <input
+        type="text"
+        id="recon-query-input"
+        placeholder="Domain, IPv4, or URL (e.g., github.com, 1.1.1.1)..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="recon-query-btn" class="btn primary">Analyze</button>
+    </section>
+
+    <nav class="recon-tabs-nav">
+      <button class="recon-tab-btn active" data-tab="recon-tab-shodan">🛡️ Shodan</button>
+      <button class="recon-tab-btn" data-tab="recon-tab-headers">🔒 Headers</button>
+      <button class="recon-tab-btn" data-tab="recon-tab-dns">🌐 DNS &amp; Subs</button>
+    </nav>
+
+    <main class="content-area">
+      <div id="recon-status-box" class="status-box hidden"></div>
+
+      <div id="recon-tab-shodan" class="recon-tab-pane">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">Target &amp; Infrastructure</span>
+            <span id="recon-target-ip-pill" class="mono-pill">-</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-row"><span class="k">Target:</span><span class="v" id="recon-val-target">-</span></div>
+            <div class="kv-row"><span class="k">Organization:</span><span class="v" id="recon-val-org">-</span></div>
+            <div class="kv-row"><span class="k">ASN / Country:</span><span class="v" id="recon-val-asn">-</span></div>
+            <div class="kv-row"><span class="k">Hostnames:</span><span class="v" id="recon-val-hostnames">-</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">🔌 Open Ports (Shodan)</span>
+            <span id="recon-ports-count" class="count-pill">0</span>
+          </div>
+          <div id="recon-ports-container" class="chips-wrap">
+            <span class="muted">No data</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">⚠️ Known CVEs</span>
+            <span id="recon-vulns-count" class="count-pill">0</span>
+          </div>
+          <div id="recon-vulns-container" class="chips-wrap">
+            <span class="muted">No vulnerability records found</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">🧩 CPE Fingerprints</span>
+          </div>
+          <div id="recon-cpes-container" class="chips-wrap">
+            <span class="muted">-</span>
+          </div>
+        </div>
+
+        <div class="ext-links-row">
+          <button id="recon-open-shodan-btn" class="btn">↗ Shodan</button>
+          <button id="recon-open-censys-btn" class="btn">↗ Censys</button>
+          <button id="recon-open-bgp-btn" class="btn">↗ bgp.he.net</button>
+        </div>
+      </div>
+
+      <div id="recon-tab-headers" class="recon-tab-pane hidden">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">HTTP Security Headers</span>
+            <span id="recon-hdr-score-pill" class="mono-pill">- / 100</span>
+          </div>
+          <div id="recon-headers-list" class="headers-list">
+            <span class="muted">No header data yet.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">🔍 Server &amp; CDN</span>
+          </div>
+          <div id="recon-fingerprints-list" class="kv-grid">
+            <span class="muted">No exposed server headers detected.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="recon-tab-dns" class="recon-tab-pane hidden">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">Cloudflare DoH DNS</span>
+          </div>
+          <div id="recon-dns-list" class="dns-list">
+            <span class="muted">DNS records not queried.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">🔍 Subdomains (crt.sh)</span>
+            <button id="recon-fetch-subs-btn" class="btn small primary">Fetch</button>
+          </div>
+          <div id="recon-subs-container" class="subs-list">
+            <span class="muted">Click "Fetch" to query Certificate Transparency logs.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+  <script src="recon_popup.js"></script>
+</body>
+</html>

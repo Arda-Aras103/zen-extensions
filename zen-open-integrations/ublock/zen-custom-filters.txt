@@ -1,0 +1,68 @@
+! Title: Zen Custom Filters (Focus, Career & Telemetry Shield)
+! Description: Custom uBlock Origin filter list for YouTube Shorts/clutter, LinkedIn Promoted noise, X/Twitter sidebar clutter, and common analytics/telemetry trackers.
+! Homepage: https://zen.local/filters
+! Expires: 7 days
+! Version: 2026.11.02
+
+! ============================================================================
+! 1. YOUTUBE — Shorts, Merch, Promos & Distracting Shelves
+! ============================================================================
+youtube.com##ytd-rich-shelf-renderer[is-shorts]
+youtube.com##ytd-reel-shelf-renderer
+youtube.com##ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
+youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+youtube.com##ytd-compact-video-renderer:has(a[href^="/shorts/"])
+youtube.com##ytd-video-renderer:has(a[href^="/shorts/"])
+youtube.com##ytd-merch-shelf-renderer
+youtube.com##ytd-statement-banner-renderer
+youtube.com##ytd-brand-video-floater-renderer
+youtube.com##ytd-enforcement-message-view-model
+youtube.com##.ytp-ce-element
+
+! ============================================================================
+! 2. LINKEDIN — Promoted Posts & Noise Panels
+! ============================================================================
+linkedin.com##.ad-banner-container
+linkedin.com##section.ad-banner
+linkedin.com##.feed-shared-update-v2:has-text(/\b(Promoted|Tanıtılan|Sponsored)\b/i)
+linkedin.com##.job-card-container:has-text(/\b(Promoted|Tanıtılan)\b/i)
+linkedin.com##aside.scaffold-layout__aside .artdeco-card:has-text(/LinkedIn Haberler|LinkedIn News/i)
+linkedin.com##.premium-upsell-link
+linkedin.com##[data-view-name="premium-upsell-card"]
+
+! ============================================================================
+! 3. X / TWITTER — Right Rail Clutter, Grok/Premium Upsells & Trending Boxes
+! ============================================================================
+x.com,twitter.com##[data-testid="sidebarColumn"] [aria-label="Timeline: Trending now"]
+x.com,twitter.com##[data-testid="sidebarColumn"] aside[role="complementary"]:has-text(/Subscribe to Premium|Premium'a abone ol/i)
+x.com,twitter.com##a[href="/i/premium_sign_up"]
+x.com,twitter.com##[data-testid="super-upsell-UpsellCardRenderProperties"]
+x.com,twitter.com##article[data-testid="tweet"]:has(span:has-text(/^Ad$|^Promoted$|^Sponsorlu$/))
+
+! ============================================================================
+! 4. REDDIT & GENERAL — App Install Pop-ups & Clutter
+! ============================================================================
+reddit.com##shreddit-experience-tree
+reddit.com##xpromo-app-selector
+reddit.com##shreddit-ad-post
+
+! ============================================================================
+! 5. NETWORK-LEVEL TELEMETRY & ANALYTICS BLOCKING (Extension & Web Telemetry)
+! ============================================================================
+||google-analytics.com^$third-party
+||googletagmanager.com^$third-party
+||analytics.google.com^$third-party
+||sentry.io^$third-party
+||ingest.sentry.io^$third-party
+||api.mixpanel.com^$third-party
+||api.amplitude.com^$third-party
+||api2.amplitude.com^$third-party
+||api.segment.io^$third-party
+||cdn.segment.com^$third-party
+||app.posthog.com^$third-party
+||eu.posthog.com^$third-party
+||us.i.posthog.com^$third-party
+||bat.bing.com^$third-party
+||connect.facebook.net^$third-party
+||hotjar.com^$third-party
