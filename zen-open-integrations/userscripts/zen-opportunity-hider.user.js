@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Zen Opportunity Hider (Alt+Click Sync)
+// @name         Zen Opportunity Hider (Ctrl+Shift+Click Sync)
 // @namespace    https://zen.local/userscripts
-// @version      1.1.0
-// @description  Live-applies /hidden-opportunities.txt via native CSS :has() and lets you Alt+Click any card (or Alt+Shift+D on a detail page) to hide and persist it to download-hub.
+// @version      1.2.0
+// @description  Live-applies /hidden-opportunities.txt via native CSS :has() and lets you Ctrl+Shift+Click any card (or Alt+Shift+D on a detail page) to hide and persist it to opportunity-hider.
 // @author       Zen Open Integrations
 // @match        https://*.youthall.com/*
 // @match        https://*.anbeankampus.co/*
@@ -158,7 +158,7 @@
         }
         showToast(`Geri alma hatası: HTTP ${res.status}`, { isError: true });
       },
-      onerror: () => showToast("download-hub (127.0.0.1:48921) kapalı", { isError: true }),
+      onerror: () => showToast("opportunity-hider (127.0.0.1:48921) kapalı", { isError: true }),
     });
   }
 
@@ -198,7 +198,7 @@
           showToast(`Hata: HTTP ${res.status}`, { isError: true });
         }
       },
-      onerror: () => showToast("download-hub (127.0.0.1:48921) kapalı", { isError: true }),
+      onerror: () => showToast("opportunity-hider (127.0.0.1:48921) kapalı", { isError: true }),
     });
   }
 
@@ -217,7 +217,7 @@
   document.addEventListener(
     "click",
     (e) => {
-      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!e.ctrlKey || !e.shiftKey || e.altKey || e.metaKey) return;
       const anchor = findLinkFromTarget(e.target);
       if (!anchor) return;
       e.preventDefault();
