@@ -8,20 +8,26 @@
 <body>
   <header class="top-bar">
     <div class="title-group">
-      <span class="title">🔗 Zen CleanLink</span>
-      <span id="total-pill" class="counter-pill" title="Total tracking parameters stripped">0 trackers</span>
+      <svg class="brand-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+      <span class="title">Zen CleanLink</span>
     </div>
-    <button id="toggle-enabled-btn" class="toggle-btn active" title="Toggle automatic tracking parameter stripping">
-      Auto: On
-    </button>
+    <div class="header-right">
+      <span id="total-pill" class="counter-pill" title="Total tracking parameters stripped">0 trackers</span>
+      <button id="toggle-enabled-btn" class="toggle-btn active" type="button" title="Toggle automatic tracking parameter stripping">
+        Auto: On
+      </button>
+    </div>
   </header>
 
   <section class="quick-bar">
-    <button id="copy-tab-btn" class="btn primary full-btn" title="Copy clean URL of the active tab to clipboard (Alt+Shift+C)">
-      📋 Copy Clean Tab URL
+    <button id="copy-tab-btn" class="btn primary full-btn" type="button" title="Copy clean URL of the active tab to clipboard (Alt+Shift+C)">
+      Copy Clean Tab URL
     </button>
-    <button id="whitelist-btn" class="btn" title="Disable / enable automatic cleaning on this site">
-      🛡️ Disable on this site
+    <button id="whitelist-btn" class="btn" type="button" title="Disable / enable automatic cleaning on this site">
+      Disable on this site
     </button>
   </section>
 
@@ -33,13 +39,13 @@
       autocomplete="off"
       spellcheck="false"
     />
-    <button id="resolve-btn" class="btn accent">Resolve &amp; Clean</button>
+    <button id="resolve-btn" class="btn accent" type="button">Resolve &amp; Clean</button>
   </section>
 
   <main class="content-area">
     <section id="inspect-card" class="card hidden">
       <div class="card-header">
-        <span class="card-title">🔍 Resolved Link Analysis</span>
+        <span class="card-title">Resolved Link Analysis</span>
         <span id="inspect-badge" class="mini-badge">Cleaned</span>
       </div>
       <div class="url-label">Original URL</div>
@@ -59,16 +65,16 @@
       </div>
 
       <div class="card-actions">
-        <button id="inspect-copy-btn" class="btn primary small">📋 Copy Clean Link</button>
-        <button id="inspect-vt-btn" class="btn small">🛡️ VirusTotal</button>
-        <button id="inspect-open-btn" class="btn small">↗ Open</button>
+        <button id="inspect-copy-btn" class="btn primary small" type="button">Copy Clean Link</button>
+        <button id="inspect-vt-btn" class="btn small" type="button">VirusTotal</button>
+        <button id="inspect-open-btn" class="btn small" type="button">Open ↗</button>
       </div>
     </section>
 
     <section class="card history-card">
       <div class="card-header">
-        <span class="card-title">🕓 Recently Cleaned / Resolved Links</span>
-        <button id="clear-history-btn" class="link-btn" title="Clear history">Clear</button>
+        <span class="card-title">Recently Cleaned / Resolved Links</span>
+        <button id="clear-history-btn" class="link-btn" type="button" title="Clear history">Clear</button>
       </div>
       <div id="history-list" class="history-list">
         <div class="empty-msg">No cleaned or resolved links yet.</div>
@@ -77,7 +83,7 @@
   </main>
 
   <footer class="footer-hint">
-    <span>💡 Tip: Hold <b>Alt + Hover</b> over any link on a page to preview it.</span>
+    <span>Tip: Hold <strong>Alt + Hover</strong> over any link on a page to preview it.</span>
   </footer>
 
   <script src="popup.js"></script>
