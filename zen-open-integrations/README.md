@@ -8,6 +8,8 @@ A lightweight toolkit containing Violentmonkey/Tampermonkey userscripts, custom 
 zen-open-integrations/
 ├── userscripts/
 │   ├── zen-github-arxiv-powerpack.user.js  # GitHub & arXiv quick research helpers
+│   ├── zen-kmusic-opener.user.js           # Open YT / YT Music tracks & playlists in KMusic (kmusic://)
+│   ├── zen-opportunity-hider.user.js       # Hide seen/dismissed career opportunities
 │   └── zen-social-debloat.user.js          # LinkedIn Promoted & YouTube Shorts remover
 ├── ublock/
 │   └── zen-custom-filters.txt              # Custom uBlock Origin cosmetic & telemetry filters
@@ -24,6 +26,9 @@ zen-open-integrations/
 ### `userscripts/zen-social-debloat.user.js`
 - **LinkedIn:** Detects and hides promoted/sponsored feed posts and job cards.
 - **YouTube:** Hides homepage/subscription Shorts shelves (`ytd-rich-shelf-renderer[is-shorts]`, `ytd-reel-shelf-renderer`) and the sidebar Shorts entry.
+
+### `userscripts/zen-kmusic-opener.user.js`
+- **YouTube Music & YouTube (`music.youtube.com/*`, `youtube.com/*`):** Adds a Tokyo Night **♪ Open in KMusic** button, **`Alt+Shift+K`** shortcut, and **`Alt+Shift+Click`** on any track/playlist link. Automatically pauses browser playback and routes the URL through the registered `kmusic://` desktop URI handler (`xdg-mime default kmusic.desktop x-scheme-handler/kmusic`).
 
 ## 2. uBlock Origin Custom Filters
 
